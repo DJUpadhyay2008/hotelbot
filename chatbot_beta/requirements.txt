@@ -1,5 +1,0 @@
-fastapi
-uvicorn
-langgraph
-google-generativeai
-python-dotenv
