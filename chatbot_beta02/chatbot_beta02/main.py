@@ -8,6 +8,8 @@ from SessionStore import session_store
 from SessionStore import get_or_create_session
 import uuid
 
+import sys
+
 
 
 app = FastAPI()
@@ -15,7 +17,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],  # React port
+    allow_origins=["*"],  # React port
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

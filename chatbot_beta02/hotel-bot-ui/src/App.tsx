@@ -15,6 +15,18 @@ function App() {
   const [isTyping, setIsTyping] = useState(false);
   const chatEndRef = useRef<HTMLDivElement>(null);
 
+  // ✅ Show menu + greeting on first load
+  useEffect(() => {
+    setMessages([
+      { sender: "bot", text: "__show_menu_image__" },
+      {
+        sender: "bot",
+        text: "👋 Namaste Dutta Bhai! Yeh raha hamara menu, kya lena pasand karenge?",
+      },
+    ]);
+  }, []);
+
+  // 👇 Scroll to bottom when messages change
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
@@ -24,7 +36,7 @@ function App() {
     setIsTyping(true);
 
     try {
-      const res = await axios.post("http://localhost:8000/start", {
+      const res = await axios.post("http://34.93.251.119:8000/start", {
         session_id: sessionId,
         prompt: userText,
       });
@@ -34,7 +46,11 @@ function App() {
       setMessages((prev) => [...prev, { sender: "bot", text: botReply }]);
 
       if (res.data.response.confirmed_order) {
-        const orderJSON = JSON.stringify(res.data.response.confirmed_order, null, 2);
+        const orderJSON = JSON.stringify(
+          res.data.response.confirmed_order,
+          null,
+          2
+        );
         setMessages((prev) => [
           ...prev,
           { sender: "bot", text: `✅ Confirmed Order:\n${orderJSON}` },
@@ -75,7 +91,13 @@ function App() {
       }}
     >
       {/* 👇 Header + Show Menu Button */}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+        }}
+      >
         <h2 style={{ margin: 0 }}>
           🍽️ <span style={{ color: "#007bff" }}>Highway Adda Waiter</span>
         </h2>
@@ -108,10 +130,7 @@ function App() {
       >
         {messages.map((msg, idx) =>
           msg.text === "__show_menu_image__" ? (
-            <div
-              key={idx}
-              style={{ textAlign: "center", margin: "10px 0" }}
-            >
+            <div key={idx} style={{ textAlign: "center", margin: "10px 0" }}>
               <img
                 src="/menu.jpeg"
                 alt="Menu"
