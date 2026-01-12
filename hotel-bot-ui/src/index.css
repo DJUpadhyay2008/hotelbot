@@ -1,0 +1,189 @@
+/* Root variables and base setup */
+:root {
+  --color-bg-dark: #1e1e2f;
+  --color-bg-light: #faf9f6;
+  --color-text-dark: #f0f0f5;
+  --color-text-light: #212b36;
+  --color-primary: #4b93ff;
+  --color-primary-dark: #1565c0;
+  --color-primary-light: #90caf9;
+  --color-secondary: #646cff;
+  --color-secondary-dark: #535bf2;
+
+  --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --border-radius: 10px;
+  --transition-speed: 0.3s;
+  --shadow-light: rgba(75, 147, 255, 0.3);
+  --shadow-strong: rgba(21, 101, 192, 0.6);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-dark);
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    background-color: var(--color-bg-light);
+    color: var(--color-text-light);
+  }
+}
+
+/* Reset and base elements */
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: var(--font-family);
+  font-weight: 400;
+  line-height: 1.6;
+  background: linear-gradient(135deg, #c4dfff 0%, #f9fafc 100%);
+  color: var(--color-text-light);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Dark scheme overrides */
+@media (prefers-color-scheme: dark) {
+
+  html,
+  body,
+  #root {
+    background: linear-gradient(135deg, #232536 0%, #1e1e2f 100%);
+    color: var(--color-text-dark);
+    user-select: text;
+  }
+}
+
+/* Links */
+a {
+  color: var(--color-secondary);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--transition-speed);
+}
+
+a:hover,
+a:focus {
+  color: var(--color-secondary-dark);
+  outline: none;
+  text-decoration: underline;
+}
+
+/* Headings */
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 700;
+  line-height: 1.2;
+  user-select: text;
+}
+
+h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+/* Buttons */
+button {
+  font-family: var(--font-family);
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.6em 1.5em;
+  border-radius: var(--border-radius);
+  border: none;
+  background-color: var(--color-primary);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 4px 8px var(--shadow-light);
+  transition:
+    background-color var(--transition-speed),
+    box-shadow var(--transition-speed),
+    transform 0.15s ease-in-out;
+  user-select: none;
+}
+
+button:hover,
+button:focus-visible {
+  background-color: var(--color-primary-dark);
+  box-shadow: 0 6px 12px var(--shadow-strong);
+  outline-offset: 4px;
+  outline: 3px solid var(--color-primary-light);
+  transform: translateY(-2px);
+}
+
+button:active {
+  background-color: var(--color-primary-dark);
+  box-shadow: 0 3px 6px var(--shadow-strong);
+  transform: translateY(0);
+}
+
+/* Body flex enhancements for better centering & responsiveness */
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  box-sizing: border-box;
+  background-color: transparent;
+  /* handled by html and #root */
+}
+
+/* Additional utility */
+input,
+textarea,
+select {
+  font-family: var(--font-family);
+  font-size: 1rem;
+  color: var(--color-text-light);
+  border-radius: var(--border-radius);
+  border: 1.5px solid var(--color-primary-light);
+  padding: 0.5em 1em;
+  transition: border-color var(--transition-speed) ease-in-out;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--color-primary);
+  outline: none;
+  box-shadow: 0 0 8px var(--shadow-light);
+}
+
+@media (prefers-color-scheme: dark) {
+
+  input,
+  textarea,
+  select {
+    background-color: #282a36;
+    color: var(--color-text-dark);
+    border-color: #44475a;
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    border-color: var(--color-primary-light);
+    box-shadow: 0 0 10px var(--shadow-light);
+  }
+}

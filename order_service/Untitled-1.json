@@ -1,0 +1,38 @@
+{
+  "info": {
+    "name": "Order Service",
+    "_postman_id": "b1e1e1e1-1234-5678-9101-abcdefabcdef",
+    "description": "Collection for placing an order in the FastAPI Order Service",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Place Order",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer_name\": \"John Doe\",\n  \"items\": [\"Pizza\", \"Coke\"],\n  \"total_price\": 20.5,\n  \"table_number\": 5,\n  \"session_id\": \"abc123\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8001/orders",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8001",
+          "path": [
+            "orders"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

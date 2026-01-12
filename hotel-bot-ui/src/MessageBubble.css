@@ -1,0 +1,47 @@
+.bubble-container {
+    display: flex;
+    margin: 12px 0;
+    padding: 0 12px;
+}
+
+.bubble {
+    padding: 14px 18px;
+    border-radius: 20px;
+    max-width: 70%;
+    font-size: 15px;
+    line-height: 1.5;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    position: relative;
+    animation: pop-in 0.3s ease-in-out;
+}
+
+@keyframes pop-in {
+    from {
+        transform: scale(0.95);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.left {
+    justify-content: flex-start;
+}
+
+.right {
+    justify-content: flex-end;
+}
+
+.bot-bubble {
+    background-color: #fff7e6;
+    color: #333;
+    border: 1px solid #ffe58f;
+}
+
+.user-bubble {
+    background-color: #4b93ff;
+    color: #fff;
+}
